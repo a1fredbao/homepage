@@ -1,31 +1,73 @@
-name: Deploy to GitHub Pages
+name: Check and deploy homepage
 
 on:
   push:
-    branches:
-      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 20
+          bun-version: 1.4.5
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint and check formatting
+        run: bun run check
+
+      - name: Check types
+        run: bun run typecheck
+
+      - name: Test
+        run: bun test
 
       - name: Build
-        run: npm run build
+        run: bun run build
 
-      - name: Deploy
+      - name: Verify custom domain asset
+        run: test -s dist/CNAME
+
+      - name: Upload built site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-dist
+          path: dist
+          retention-days: 1
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download checked build
+        uses: actions/download-artifact@v4
+        with:
+          name: homepage-dist
+          path: dist
+
+      - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
-          cname: home.alfredbao.cn

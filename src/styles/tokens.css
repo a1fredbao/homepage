@@ -1,0 +1,86 @@
+:root {
+  --p-bg: #eef0f3;
+  --p-surface: #e2e5ea;
+  --p-ink: #0b0c0e;
+  --p-muted: #5d6470;
+  --p-accent: #1f2de6;
+  --p-accent-ink: #ffffff;
+  --secondary: #b5ef43;
+  --secondary-ink: #132307;
+  --secondary-text: #426b0b;
+  --p-action: #1f2de6;
+  --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e;
+  --p-inv-surface: #17181a;
+  --p-inv-ink: #eef0f3;
+  --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3;
+  --p-inv-accent-ink: #0b0c0e;
+  --p-inv-action: #eef0f3;
+  --p-inv-action-ink: #0b0c0e;
+  --font-display: "Host Grotesk", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-text: var(--font-display);
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+  --bg: var(--p-bg);
+  --surface: var(--p-surface);
+  --ink: var(--p-ink);
+  --muted: var(--p-muted);
+  --accent: var(--p-accent);
+  --accent-ink: var(--p-accent-ink);
+  --line: #bfc4cc;
+  --inverse-bg: #0b0c0e;
+  --inverse-ink: #eef0f3;
+  --inverse-muted: #a8adb6;
+  --gut: 80px;
+  --nav: 80px;
+  --padt: 120px;
+  --padb: 72px;
+  --t-h2: 58px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-page-in: 360ms;
+  --motion-page-out: 140ms;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #101114;
+  --surface: #1c1e23;
+  --ink: #eef0f3;
+  --muted: #a9aeba;
+  --accent: #94a4ff;
+  --accent-ink: #101114;
+  --line: #3b3e47;
+  --inverse-bg: #08090b;
+  --inverse-ink: #eef0f3;
+  --inverse-muted: #a8adb6;
+  --secondary: #b9ef5d;
+  --secondary-text: #b9ef5d;
+  color-scheme: dark;
+}
+@media (max-width: 1100px) {
+  :root {
+    --gut: 48px;
+    --t-h2: 46px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --gut: 24px;
+    --nav: 72px;
+    --padt: 96px;
+    --padb: 48px;
+    --t-h2: 36px;
+  }
+}

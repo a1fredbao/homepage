@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Alfred Bao</title>
+  <path fill="#1f2de6" d="M0 0h64v64H0z" />
+  <path
+    fill="#fff"
+    fill-rule="evenodd"
+    d="M7 49 28 13h14c9 0 14 4 14 10 0 4-2 7-5 9 4 1 7 4 7 8 0 7-5 11-15 11H28V37h-8l-7 12H7Zm17-18h4v-8l-4 8Zm11-12v10h7c5 0 7-2 7-5s-2-5-7-5h-7Zm0 16v10h8c5 0 8-2 8-5s-3-5-8-5h-8Z"
+    clip-rule="evenodd"
+  />
+  <path fill="#b8ed45" d="M52 52h6v6h-6z" />
+</svg>

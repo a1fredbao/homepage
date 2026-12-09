@@ -1,36 +1,52 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-type="software">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./src/assets/calcite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#eef0f3">
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="software">
+    <link rel="canonical" href="https://home.alfredbao.cn/">
 
     <!-- SEO -->
-    <title>Alfred's site</title>
+    <title>Alfred Bao — Personal website</title>
     <meta
       name="description"
-      content="Alfred Bao's personal homepage. Competitive programmer, software architect, and senior high school student."
-    />
-    <meta name="author" content="Alfred Bao" />
+      content="Alfred Bao: a high school student in Shanghai, open-source developer, XCPC competitor, and Arknights player."
+    >
+    <meta name="author" content="Alfred Bao">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Alfred Bao" />
+    <meta property="og:title" content="Alfred Bao">
     <meta
       property="og:description"
-      content="Competitive programmer, software architect, and senior high school student."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://alfredbao.cn" />
+      content="A student in Shanghai. A developer in open source. A competitor at the keyboard. A player after hours."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://home.alfredbao.cn/">
+    <meta property="og:image" content="https://home.alfredbao.cn/social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta
+      property="og:image:alt"
+      content="Alfred Bao — student in Shanghai and open-source developer"
+    >
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/host-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+    <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
+    } catch {
+      /* Use the default palette. */
+    }
+    </script>
   </head>
   <body>
+    <!-- Editorial personal portfolio · cool-grey-cobalt · Host Grotesk / JetBrains Mono. -->
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

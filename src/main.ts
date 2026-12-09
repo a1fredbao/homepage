@@ -1,6 +1,5 @@
-import { createApp } from "vue";
-import "./style.css";
-import App from "./App.vue";
-import { i18n } from "./i18n";
+import { createApp } from 'vue'
+import './styles/index.css'
+import App from './SiteApp.vue'
 
-createApp(App).use(i18n).mount("#app");
+createApp(App).mount('#app')
